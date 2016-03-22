@@ -7,7 +7,8 @@ Note2: the difference between the UTC time and the local time depends on the tim
 #### summer time
 update canvas_data.requests_15f_misy160_019 set timestamp=timestampadd(hour,-4,timestamp)  where
  timestamp <= str_to_date('2015-11-01 05:59:59','%Y-%m-%d %H:%i:%s');
- ###winter time
+
+###winter time
  update canvas_data.requests_15f_misy160_019 set timestamp=timestampadd(hour,-5,timestamp)  where
  timestamp >= str_to_date('2015-11-01 06:00:00','%Y-%m-%d %H:%i:%s');
 ```
