@@ -1,3 +1,7 @@
+**Upload File to Server**
+
+    scp [local] username@server:[destination]
+
 **Split Large Data File**
 
     split -C 1024m -d file file.part_
