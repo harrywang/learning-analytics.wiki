@@ -4,5 +4,13 @@
 
 **MySQL Import**
 
-    mysqlimport --local --user=xxx --password=xxx --host xxx  --fields-terminated-by='\t' --compress --lock-tables database table
+    mysqlimport 
+    --local 
+    --user=xxx 
+    --password=xxx 
+    --host xxx  
+    --fields-terminated-by='\t' 
+    --compress 
+    --lock-tables 
+    database table
 
