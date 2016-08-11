@@ -9,3 +9,5 @@ There are three files in the folder:
 
 Use create_canvas_data_commnets.sql to create the database, which has 64 tables: 
 to show total tables run `USE canvas_data; SHOW TABLES; SELECT FOUND_ROWS();`
+
+one special table named "versions" was created to keep track of the versions of raw data. It specifies that only 'requests' table is incremental. This table is used in 'import.sh'.
