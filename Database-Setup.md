@@ -31,8 +31,8 @@ sudo nano config.js
 cd
 sudo nano .bashrc
 #Add following to the end of the file
-export CD_API_KEY='9f38370173c0a69c529768d8ec5467cc558bd300'                                                    
-export CD_API_SECRET='308b35b49f8dc3d980d312e6730c71d6fce78f43'     
+export CD_API_KEY='<KEY>'                                                    
+export CD_API_SECRET='<SECRET>'     
 ```
 
 ### Final config.js
