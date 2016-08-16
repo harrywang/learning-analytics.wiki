@@ -83,6 +83,15 @@ import.sh cannot be directly used on OSX.
 
 ### Configure import_cli.sh (exclude requests table)
 
+#### Edit .bashrc to add MySQL Username & Password
+```bash
+cd
+sudo nano .bashrc
+#Add following to the end of the file
+export MYSQL_USERNAME='<username>'
+export MYSQL_PASSWORD='<password>'   
+```
+
 ```bash
 #!/bin/bash
 
@@ -125,7 +134,7 @@ sortdata=1
 # MYSQL is the mysql command that is needed to execute mysql
 # You can put items like username and password here, but it is recommended
 # that you configure the ~/.my.cnf file instead
-MYSQL='mysql --local-infile --user=muhe --password=Just4canvas'
+MYSQL='mysql --local-infile --user={MYSQL_USERNAME} --password={MYSQL_PASSWORD}'
 
 # verbosity controls the logging of messages
 # 0 = no logging of messages
