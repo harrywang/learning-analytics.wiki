@@ -83,6 +83,8 @@ to show total tables run `USE canvas_data; SHOW TABLES; SELECT FOUND_ROWS();`
 
 one special table named "versions" was created to keep track of the versions of raw data. It specifies that only 'requests' table is incremental. This table is used in 'import.sh'.
 
+Note: requests files contain the click stream data from Canvas, which are cumulative and usually large files. We cannot keep on loading requests data into one single table given the large amount of data. Therefore, we need to specially handle the request files by revising import_cli.sh file as follows [@mu is it true? if yes, please add instructions] and use separate tables to store clickstream data (such as one table per semester). 
+
 ### Configure import_cli.sh (exclude requests table)
 
 ```bash
