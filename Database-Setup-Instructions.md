@@ -15,13 +15,13 @@ sudo apt-get install -y build-essential
 
 sudo apt-get install git-core
 ```
-- clone Canvas Data CLI repo and build the source code
+- Install Canvas Data CLI using nam: `sudo npm install -g canvas-data-cli`
 
+Or you can clone Canvas Data CLI repo and build the source code (did not work for Harry)
 ```
 sudo git clone https://github.com/instructure/canvas-data-cli.git
 cd canvas-data-cli 
 sudo make installLocal
-
 ```
 ### Edit Configuration File
 
