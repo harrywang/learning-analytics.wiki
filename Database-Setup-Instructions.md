@@ -2,17 +2,16 @@
 
 ### Install Canvas Data CLI
 
-```bash
+for `|` and `>` in Ubuntu commands see: http://sernaonubuntu.wikidot.com/command-line:piping-and-directing-output
+
+- update package resources: `sudo apt-get update`
+```
 curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
 sudo apt-get install -y nodejs
 sudo apt-get install -y build-essential
-
-sudo apt-get update
 sudo apt-get install git-core
 
-
 sudo git clone https://github.com/instructure/canvas-data-cli.git
-
 cd canvas-data-cli 
 sudo make installLocal
 
