@@ -325,7 +325,8 @@ chmod +x import_cli.sh
 ./import_cli.sh
 ```
 
-## Use CRON to automatically sync the data and import new files (if any) to the database everyday (5am in this example). Note: CRON is a unix, solaris utility that allows tasks to be automatically run in the background at regular intervals by the cron daemon. Crontab (CRON TABle) is a file which contains the schedule of cron entries to be run and at specified times.
+## Use CRON to automatically sync and import data
+A cron task is used to sync new files (if any) from Canvas APIs and import those files to the database everyday at 5am. Note: CRON is a unix, solaris utility that allows tasks to be automatically run in the background at regular intervals by the cron daemon. Crontab (CRON TABle) is a file which contains the schedule of cron entries to be run and at specified times.
 
 ### create the crontab.sh file with the following content:
 ```bash
