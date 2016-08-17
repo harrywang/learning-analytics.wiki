@@ -5,12 +5,18 @@
 for `|` and `>` in Ubuntu commands see: http://sernaonubuntu.wikidot.com/command-line:piping-and-directing-output
 
 - update package resources: `sudo apt-get update`
+- run bash `bash` so that up and down arrows can be used to navigate terminal history: http://askubuntu.com/questions/42181/cannot-use-up-down-to-navigate-terminal-history
+- install node.js and git
+
 ```
 curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
 sudo apt-get install -y nodejs
 sudo apt-get install -y build-essential
 sudo apt-get install git-core
+```
+- clone Canvas Data CLI repo and build the source code
 
+```
 sudo git clone https://github.com/instructure/canvas-data-cli.git
 cd canvas-data-cli 
 sudo make installLocal
