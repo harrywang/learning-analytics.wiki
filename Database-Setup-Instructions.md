@@ -6,10 +6,9 @@ for `|` and `>` in Ubuntu commands see: http://sernaonubuntu.wikidot.com/command
 
 - update package resources: `sudo apt-get update`
 - run bash `bash` so that up and down arrows can be used to navigate terminal history: http://askubuntu.com/questions/42181/cannot-use-up-down-to-navigate-terminal-history
-- install node.js and git
+- install node.js and git (-y means answering yes for any prompts during the installation)
 
 ```
-curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
 sudo apt-get install -y nodejs
 sudo apt-get install -y build-essential
 sudo apt-get install git-core
