@@ -34,7 +34,7 @@ sudo nano config.js
 ### Edit .bashrc to add Canvas Data API Key & Secret
 
 ```bash
-cd
+cd ~
 sudo nano .bashrc
 ```
 Add following to the end of the .bashrc file
