@@ -1,4 +1,4 @@
-Note: The following commands were tested on Ubuntu 14.04.4 LTS (GNU/Linux 4.2.0-27-generic x86_64)
+Note: The following commands were tested on Ubuntu 14.04.4 LTS (GNU/Linux 4.2.0-27-generic x86_64) and MySQL v5.6.27 for Linux (x86_64)
 
 ### Install Canvas Data CLI
 
