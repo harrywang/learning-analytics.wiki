@@ -36,7 +36,10 @@ sudo nano config.js
 ```bash
 cd
 sudo nano .bashrc
-#Add following to the end of the file
+```
+Add following to the end of the .bashrc file
+
+```
 export CD_API_KEY='<KEY>'                                                    
 export CD_API_SECRET='<SECRET>'     
 ```
