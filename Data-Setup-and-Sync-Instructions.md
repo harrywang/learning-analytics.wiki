@@ -83,9 +83,10 @@ to show total tables run `USE canvas_data; SHOW TABLES; SELECT FOUND_ROWS();`
 
 one special table named "versions" was created to keep track of the versions of raw data. It specifies that only 'requests' table is incremental. This table is used in 'import.sh'.
 
-Note: requests files contain the click stream data from Canvas, which are cumulative and usually large files. We cannot keep on loading requests data into one single table given the large amount of data. Therefore, we need to specially handle the request files by revising import_cli.sh file as follows [@mu is it true? if yes, please add instructions] and use separate tables to store clickstream data (such as one table per semester). 
+### 'requests' table needs special treatment
+'requests' files contain the clickstream data from Canvas, which are large files. We cannot keep on loading requests data into one single table given the large amount of data. Therefore, we need to exclude loading requests table by revising import_cli.sh file: add `! -name "*requests*"` to the following command: `find "${basedir}" -type f -regextype posix-egrep -regex '.*/([0-9]+_)?[a-z_]+-[0-9]{5}-[0-9a-f]{8}(\.gz)?$' -printf '%h/' -exec basename {} .gz \; | sort -u > "${tmpfile}"`. We will discuss how to load clickstream data in a separate wiki page.
 
-### Configure import_cli.sh (exclude requests table)
+The resulting import_cli.sh is shown below (you need to change mysql credentials and may change folder names):
 
 ```bash
 #!/bin/bash
@@ -340,7 +341,7 @@ canvasDataCli sync -c /home/muhe/canvas-data-cli/config.js
 /home/muhe/dataImport/import_cli.sh                                      
 ```
 ### create a crontab file using `crontab -e` with the following content.
-Note: crontab syntax is `# MIN HOUR DAY MONTH DAYOFWEEK  Command-to-run`, for example, `10 6 * * * date` runs `date` at 6:10 am every day.
+Note: crontab syntax is `# MIN HOUR DAY MONTH DAYOFWEEK  Command-to-run`, for example, `10 6 * * * date` runs `date` at 6:10 am every day. Note: crontab does not load the environment variables defined in .bashrc file, so we added them in the crontab file.
 
 ```bash
 # Credentials
