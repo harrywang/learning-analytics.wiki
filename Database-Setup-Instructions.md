@@ -24,7 +24,7 @@ cd canvas-data-cli
 sudo make installLocal
 ```
 ### Edit Configuration File
-
+- clone Canvas Data CLI repo if not done yet: `sudo git clone https://github.com/instructure/canvas-data-cli.git`
 ```bash
 sudo canvasDataCli sampleConfig
 sudo mv config.js.sample config.js
