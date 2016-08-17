@@ -323,25 +323,24 @@ chmod +x import_cli.sh
 ./import_cli.sh
 ```
 
-##CRONTAB
+##CRON
 ###crontab.sh
 ```bash
 #!/bin/bash
-
-# Download Canvas Data
+# Run Canvas Data CLI
 canvasDataCli sync -c /home/muhe/canvas-data-cli/config.js
 
-# Import to MySQL
+# Run MySQL import
 /home/muhe/dataImport/import_cli.sh                                      
 ```
 ###crontab -e
 ```bash
-#Credentials
+# Credentials
 CD_API_KEY="<API KEY>"
 CD_API_SECRET="<API SECRET>"
 MYSQL_USERNAME="<MySQL username>"
 MYSQL_PASSWORD="<MySQL password>"
 
-#Cronjob runs at 5am everyday, and the log will be saved to log folder
+# Cronjob runs at 5am everyday, and the log will be saved to log folder
 0 5 * * * /home/muhe/dataImport/crontab.sh > /home/muhe/log/crontab_`date +\%Y\%m\%d_\%H\%M\%S`.log 2>&1
 ```
