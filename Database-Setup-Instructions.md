@@ -325,8 +325,9 @@ chmod +x import_cli.sh
 ./import_cli.sh
 ```
 
-##CRON
-###crontab.sh
+## Use CRON to automatically sync the data and import new files (if any) to the database everyday (5am in this example). Note: CRON is a unix, solaris utility that allows tasks to be automatically run in the background at regular intervals by the cron daemon. Crontab (CRON TABle) is a file which contains the schedule of cron entries to be run and at specified times.
+
+### create the crontab.sh file with the following content:
 ```bash
 #!/bin/bash
 # Run Canvas Data CLI
@@ -335,7 +336,9 @@ canvasDataCli sync -c /home/muhe/canvas-data-cli/config.js
 # Run MySQL import
 /home/muhe/dataImport/import_cli.sh                                      
 ```
-###crontab -e
+### create a crontab file using `crontab -e` with the following content.
+Note: crontab syntax is `# MIN HOUR DAY MONTH DAYOFWEEK  Command-to-run`, for example, `10 6 * * * date` runs `date` at 6:10 am every day.
+
 ```bash
 # Credentials
 CD_API_KEY="<API KEY>"
