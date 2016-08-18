@@ -130,4 +130,4 @@ SELECT table_name, TABLE_ROWS
 Our dataset as of August 2016 is as follows:
 ![Total Row Counts](https://cloud.githubusercontent.com/assets/595772/17787918/3b904124-6559-11e6-8706-3fb2cfa6c873.png)
 
-The largest table submission_comment_participant_fact has about 3 million rows and is about 300M in size. 
+The raw data size information can be found [here](https://gist.github.com/harrywang/3ba86adaf11c9cb536465b705d1e0a10). Requests data is about 20G.
