@@ -353,3 +353,13 @@ MYSQL_PASSWORD="<MySQL password>"
 # Cronjob runs at 5am everyday, and the log will be saved to log folder
 0 5 * * * /home/muhe/dataImport/crontab.sh > /home/muhe/log/crontab_`date +\%Y\%m\%d_\%H\%M\%S`.log 2>&1
 ```
+
+### Row counts for all tables
+The following SQL query can be used to get all row counts for all tables:
+```
+SELECT table_name, TABLE_ROWS
+     FROM INFORMATION_SCHEMA.TABLES 
+     WHERE TABLE_SCHEMA = 'canvas_data';
+```
+Our dataset as of August 2016 is as follows:
+https://cloud.githubusercontent.com/assets/595772/17787918/3b904124-6559-11e6-8706-3fb2cfa6c873.png
