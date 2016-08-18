@@ -362,4 +362,4 @@ SELECT table_name, TABLE_ROWS
      WHERE TABLE_SCHEMA = 'canvas_data';
 ```
 Our dataset as of August 2016 is as follows:
-https://cloud.githubusercontent.com/assets/595772/17787918/3b904124-6559-11e6-8706-3fb2cfa6c873.png
+![Total Row Counts](https://cloud.githubusercontent.com/assets/595772/17787918/3b904124-6559-11e6-8706-3fb2cfa6c873.png)
