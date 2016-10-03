@@ -8,7 +8,8 @@ Note: The following steps were tested on Windows 10 Home 64 bits, MySQL 10.1.13-
   2. Type `USE <DATABASENAME>` in the query
 * Create a table:
   In the query, we can type:
-  ```
+  
+```
 CREATE TABLE `requests` (
   `id` varchar(36) DEFAULT NULL COMMENT 'Request ID assigned by the canvas system to the request.',
   `timestamp` datetime DEFAULT NULL COMMENT 'Timestamp when the request was made in UTC.',
@@ -38,4 +39,4 @@ CREATE TABLE `requests` (
   `http_status` varchar(10) DEFAULT NULL COMMENT 'HTTP status of the request.',
   `http_version` varchar(256) DEFAULT NULL COMMENT 'HTTP protocol version.'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='Pageview requests';
-  ```
+```
