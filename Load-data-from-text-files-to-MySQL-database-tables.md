@@ -59,10 +59,14 @@ enclosed by '"'
 lines terminated by '\n'
 ```
 * Use Python to load data
+
   Some time, the data we want to import wasn't in the format that we can easy import just use SQL. Thus we may need first use Python to deal with it.
+
   To use MySQL function in Python, we need to first import pymysql lib which can be downloaded here: https://pypi.python.org/pypi/PyMySQL
+
   Then we need to extract and copy the folder pymysql into the Python Lib folder e.g
   (D:\\Python\\Lib)
+
   Now we can import and use it in Python program.
 ```
 import csv
