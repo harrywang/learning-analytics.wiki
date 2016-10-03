@@ -1,4 +1,4 @@
-Note: The following steps were tested on Windows 10 Home 64 bits, MySQL 10.1.13-MariaDB(x86_64) and MySQL Workbench 6.3.7 CE(x86_64), Python 3.5(32 bit), PyMySQL 0.7.9
+Note: The following steps were tested on Windows 10 Home 64 bits, MariaDB 10.1.13 and MySQL Workbench 6.3.7 CE(x86_64), Python 3.5(32 bit), PyMySQL 0.7.9
 
 ### **Create a table in database**
 * Choose the database planed to use:
