@@ -5,4 +5,4 @@ Note: The following steps were tested on Windows 10 Home 64 bits, MySQL 10.1.13-
   
   In MySQL Workbench 6.3.7, there are two ways:
   1. find the database you want to use in the left side bar item SCHEMALS and click right button. And then choose the first item: Set as Default Schema.
-  2. Type `USE _DATABASENAME_` in the query
+  2. Type `USE <DATABASENAME>` in the query
