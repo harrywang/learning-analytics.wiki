@@ -73,6 +73,7 @@ import csv
 import pymysql 
 import datetime
 
+#Load text file into list with CSV module
 with open('C:/Users/alari/Desktop/taxi-sample.txt', 'rt') as f:
 	reader = csv.reader(f, delimiter = ',', skipinitialspace=True)
 	lineData = list()
@@ -82,19 +83,24 @@ with open('C:/Users/alari/Desktop/taxi-sample.txt', 'rt') as f:
 		if line != []:
 			lineData.append(line)
 
-	cnx = pymysql.connect(user = 'root', password = '',
+#Connect with database
+cnx = pymysql.connect(user = 'root', password = '',
 						  host = '127.0.0.1',
 						  database = 'canvas_data')
-	cursor = cnx.cursor()
-	query = ("INSERT INTO taxi_gps "
-			 "(Taxi_ID, longitude, latitude, speed, angle, time_stamp, occupied, unknow_first, unknow_second, unknow_third) "
-			 "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+cursor = cnx.cursor()
 
-	for i in range(len(lineData)):
-		taxi = (lineData[i][0], float(lineData[i][1]), float(lineData[i][2]), float(lineData[i][3]), float(lineData[i][4]), lineData[i][5], int(lineData[i][6]), int(lineData[i][7]), lineData[i][8], lineData[i][9])
-		print(taxi)
-		cursor.execute(query, taxi)
-	cnx.commit()
-	cnx.close()
+#Writing Query to insert data
+query = ("INSERT INTO taxi_gps "
+		 "(Taxi_ID, longitude, latitude, speed, angle, time_stamp, occupied, unknow_first, unknow_second, unknow_third) "
+		 "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+
+#Change every item in the sub list into the correct data type and store it in a directory
+for i in range(len(lineData)):
+	taxi = (lineData[i][0], float(lineData[i][1]), float(lineData[i][2]), float(lineData[i][3]), float(lineData[i][4]), lineData[i][5], int(lineData[i][6]), int(lineData[i][7]), lineData[i][8], lineData[i][9])
+	cursor.execute(query, taxi) #Execute the Query
+
+#Commit the query
+cnx.commit()
+cnx.close()
 ```
   
