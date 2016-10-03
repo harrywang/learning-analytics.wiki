@@ -43,10 +43,12 @@ CREATE TABLE `requests` (
 * Import Data:
   In the query, we can use
 
-`load data local infile '<filepath>' into table requests 
+```
+load data local infile '<filepath>' into table requests 
 fields terminated by '<DataSeperation>'
 enclosed by '"'
-lines terminated by '<LineSeperation>'`
+lines terminated by '<LineSeperation>'
+```
 
 To load data, For example:
 
