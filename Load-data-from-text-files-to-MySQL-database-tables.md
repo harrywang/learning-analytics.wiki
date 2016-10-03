@@ -1,4 +1,4 @@
-Note: The following steps were tested on Windows 10 Home 64 bits, MySQL 10.1.13-MariaDB(x86_64) and MySQL Workbench 6.3.7 CE(x86_64)
+Note: The following steps were tested on Windows 10 Home 64 bits, MySQL 10.1.13-MariaDB(x86_64) and MySQL Workbench 6.3.7 CE(x86_64), Python 3.5(32 bit), PyMySQL 0.7.9
 
 ### **Create a table in database**
 * Choose the database planed to use:
@@ -53,8 +53,44 @@ lines terminated by '<LineSeperation>' COMMENT 'The separation character between
 To load data into requests table, For example:
 
 ```
-load data local infile 'C:\\Users\\alari\\Downloads\\requests-sample.txt' into table requests 
+load data local infile 'C:\\Users\\MyUsername\\Downloads\\requests-sample.txt' into table requests 
 fields terminated by '\t'
 enclosed by '"'
 lines terminated by '\n'
 ```
+* Use Python to load data
+  Some time, the data we want to import wasn't in the format that we can easy import just use SQL. Thus we may need first use Python to deal with it.
+  To use MySQL function in Python, we need to first import pymysql lib which can be downloaded here: https://pypi.python.org/pypi/PyMySQL
+  Then we need to extract and copy the folder pymysql into the Python Lib folder e.g
+  (D:\\Python\\Lib)
+  Now we can import and use it in Python program.
+```
+import csv
+import pymysql 
+import datetime
+
+with open('C:/Users/alari/Desktop/taxi-sample.txt', 'rt') as f:
+	reader = csv.reader(f, delimiter = ',', skipinitialspace=True)
+	lineData = list()
+	cols = next(reader)
+
+	for line in reader:
+		if line != []:
+			lineData.append(line)
+
+	cnx = pymysql.connect(user = 'root', password = '',
+						  host = '127.0.0.1',
+						  database = 'canvas_data')
+	cursor = cnx.cursor()
+	query = ("INSERT INTO taxi_gps "
+			 "(Taxi_ID, longitude, latitude, speed, angle, time_stamp, occupied, unknow_first, unknow_second, unknow_third) "
+			 "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)")
+
+	for i in range(len(lineData)):
+		taxi = (lineData[i][0], float(lineData[i][1]), float(lineData[i][2]), float(lineData[i][3]), float(lineData[i][4]), lineData[i][5], int(lineData[i][6]), int(lineData[i][7]), lineData[i][8], lineData[i][9])
+		print(taxi)
+		cursor.execute(query, taxi)
+	cnx.commit()
+	cnx.close()
+```
+  
