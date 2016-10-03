@@ -42,7 +42,9 @@ CREATE TABLE `requests` (
 ```
 * Import Data:
   In the query, we can use
-  `load data local infile 'C:\\Users\\alari\\Downloads\\requests-sample.txt' into table requests fields terminated by '\t'
+`
+load data local infile 'C:\\Users\\alari\\Downloads\\requests-sample.txt' into table requests fields terminated by '\t'
 enclosed by '"'
-lines terminated by '\n'`
-  To load data
+lines terminated by '\n'
+`
+To load data
