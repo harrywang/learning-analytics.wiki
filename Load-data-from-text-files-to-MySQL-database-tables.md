@@ -52,7 +52,9 @@ lines terminated by '<LineSeperation>'
 
 To load data, For example:
 
-`load data local infile 'C:\\Users\\alari\\Downloads\\requests-sample.txt' into table requests 
+```
+load data local infile 'C:\\Users\\alari\\Downloads\\requests-sample.txt' into table requests 
 fields terminated by '\t'
 enclosed by '"'
-lines terminated by '\n'`
+lines terminated by '\n'
+```
