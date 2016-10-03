@@ -7,7 +7,7 @@ Note: The following steps were tested on Windows 10 Home 64 bits, MySQL 10.1.13-
   1. find the database you want to use in the left side bar item SCHEMALS and click right button. And then choose the first item: Set as Default Schema.
   2. Type `USE <DATABASENAME>` in the query
 * Create a table:
-  In the query, we can type:
+  In the query, for example, we want to create a table named 'requests'
   
 ```
 CREATE TABLE `requests` (
@@ -44,10 +44,10 @@ CREATE TABLE `requests` (
   In the query, we can use
 
 ```
-load data local infile '<filepath>' into table requests 
-fields terminated by '<DataSeperation>'
-enclosed by '"'
-lines terminated by '<LineSeperation>'
+load data local infile '<filepath\\filename.txt>' into table <tablename>
+fields terminated by '<DataSeperation>' COMMENT 'The separation character between each data in a row of the text file'
+enclosed by '"' COMMENT 'View the data included in the double quotes as a single item'
+lines terminated by '<LineSeperation>' COMMENT 'The separation character between each line of the text file'
 ```
 
 To load data, For example:
