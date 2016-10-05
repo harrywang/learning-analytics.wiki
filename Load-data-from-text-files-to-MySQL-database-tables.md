@@ -73,4 +73,10 @@ for i in range(len(lineData)):
 cnx.commit()
 cnx.close()
 ```
-  
+* When combining two or more tables, sometime the column in each table that used to combine may not exactly correspond. For example, table A contains course_name while table B contains course_id. If the item is only a few(maybe less than five). You needn't add a column on table A or table B. You can just use
+```
+(A.course_name = 'first_course_name' and B.course_id = 'first_course_id') or
+(A.course_name = 'second_course_name' and B.course_id = 'second_course_id') or
+...
+```
+to finish the combination
