@@ -80,3 +80,5 @@ cnx.close()
 ...
 ```
 to finish the combination
+
+* In the taxi table, after observing the data with Taxi_ID 1375707, we can found that the last integer in the row of data may be the occupied while the second last integer should be unknow_first. Because the second last integer usually change within two or three minutes, it is no likely for a passenger just take a taxi for tow or three minutes ride. On the contrary, the last integer often changed more than 10 minutes. Thus, the last integer should be occupied and second last integer should be unknow value. 
