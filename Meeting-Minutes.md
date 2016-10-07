@@ -7,7 +7,7 @@ Members: Harry, Gang, Disen, Minmin, Yujun, Kexin
 
 1. Gang presented the data structure of Canvas.
 2. Gang made a brief introduction of the future research based on the data of Canvas.
-2. Harry presented how to write Meeting Minutes at Github.
+2. Harry presented how to write Meeting Minutes at Github.com.
 3. Harry presented how to make a good PPT for presentation of paper reading tasks.
 
 
