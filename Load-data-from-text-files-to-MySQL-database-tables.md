@@ -95,18 +95,6 @@ with open('<Input file path>' + inputfile, 'rt') as f:
 Setting the output file's name and input file's name as inputting value, then you could write a bat file(in Windows) to execute it. Like:
 ```
 ...
-python C:\Users\alari\Desktop\Query.py 2014-10-12.txt workfile12.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-13.txt workfile13.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-14.txt workfile14.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-15.txt workfile15.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-16.txt workfile16.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-17.txt workfile17.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-18.txt workfile18.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-19.txt workfile19.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-20.txt workfile20.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-21.txt workfile21.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-22.txt workfile22.txt
-python C:\Users\alari\Desktop\Query.py 2014-10-23.txt workfile23.txt
 python C:\Users\alari\Desktop\Query.py 2014-10-24.txt workfile24.txt
 python C:\Users\alari\Desktop\Query.py 2014-10-25.txt workfile25.txt
 python C:\Users\alari\Desktop\Query.py 2014-10-26.txt workfile26.txt
@@ -117,4 +105,9 @@ python C:\Users\alari\Desktop\Query.py 2014-10-30.txt workfile30.txt
 python C:\Users\alari\Desktop\Query.py 2014-10-31.txt workfile31.txt
 ...
 pause
+```
+
+* When you need to minus the time stamp's hours(e.g change UTC time to local time) you can use:
+ ```
+select <TableName> (date_timecolumn, INTERVAL 4 HOUR)
 ```
