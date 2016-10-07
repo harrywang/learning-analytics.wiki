@@ -82,3 +82,39 @@ cnx.close()
 to finish the combination
 
 * In the taxi table, after observing the data with Taxi_ID 1375707, we can found that the last integer in the row of data may be the occupied while the second last integer should be unknow_first. Because the second last integer usually change within two or three minutes, it is no likely for a passenger just take a taxi for tow or three minutes ride. On the contrary, the last integer often changed more than 10 minutes. Thus, the last integer should be occupied and second last integer should be unknow value. 
+
+* If the data file is very big, then the best choice you have in importing may straightly use MySQL import command. Sometime, the data file may need Pre-processing, then it's not a good idea either loading whole data into your program and then writing to database or loading by lines and import to database line by line. The first method may let you run out of memory and the latter one may cost a large amount time since execute SQL will cost large resource. One of an efficient ways we use is deal with the data and write it to a new file. Then use MySQL import command to load the file.
+
+* When you have to load several files, it's a good choice to not hard code the file name, but you could use this(Python):
+```
+from sys import argv
+script, inputfile, outputfile = argv
+tempFile = open("<Output file path>" + outputfile, 'a')
+with open('<Input file path>' + inputfile, 'rt') as f:
+```
+Setting the output file's name and input file's name as inputting value, then you could write a bat file(in Windows) to execute it. Like:
+```
+...
+python C:\Users\alari\Desktop\Query.py 2014-10-12.txt workfile12.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-13.txt workfile13.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-14.txt workfile14.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-15.txt workfile15.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-16.txt workfile16.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-17.txt workfile17.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-18.txt workfile18.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-19.txt workfile19.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-20.txt workfile20.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-21.txt workfile21.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-22.txt workfile22.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-23.txt workfile23.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-24.txt workfile24.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-25.txt workfile25.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-26.txt workfile26.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-27.txt workfile27.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-28.txt workfile28.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-29.txt workfile29.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-30.txt workfile30.txt
+python C:\Users\alari\Desktop\Query.py 2014-10-31.txt workfile31.txt
+...
+pause
+```
