@@ -26,6 +26,8 @@ Thanks Harry for the coffee time!:)
 
 
 
+
+
 Use the following template to prepare meeting minutes - most recent on top.
 
 ##Meeting Minutes Sample
