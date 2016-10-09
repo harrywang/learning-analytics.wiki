@@ -111,3 +111,33 @@ pause
  ```
 select <TableName> (date_timecolumn, INTERVAL 4 HOUR)
 ```
+
+* Use python to download all files from a single HTML page
+While downloading the requests data, we need to login a single webpage and click every download button about requests. It could be very annoying. A better way to finish this is to write a script that could automatically download all files for us.
+
+```
+import re
+import requests
+from bs4 import BeautifulSoup
+
+#Open the dowladed source code of HTML file
+with open('C:/Users/alari/Desktop/CanvasData.html', 'r') as myfile:
+    html = myfile.read()
+
+#link = 'file:///C:/Users/alari/Desktop/CanvasData.html'
+
+#r = requests.get(link)
+soup = BeautifulSoup(html)
+
+#Find the tag <a> in HTML source file
+for i in soup.find_all('b'):
+	if (i.text == 'requests'):
+		for j in i.next_sibling.find_all('a'):
+			#Get UEL and wirte the content into a local file 
+			url = j.get('href')
+			filename = 'D:/Data/Requests/'
+			filename += url.split("%22")[1]
+			with open(filename, "wb") as f:
+				r = requests.get(url)
+				f.write(r.content)
+```
