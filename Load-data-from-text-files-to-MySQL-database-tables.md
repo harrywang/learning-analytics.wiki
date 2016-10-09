@@ -124,9 +124,7 @@ from bs4 import BeautifulSoup
 with open('C:/Users/alari/Desktop/CanvasData.html', 'r') as myfile:
     html = myfile.read()
 
-#link = 'file:///C:/Users/alari/Desktop/CanvasData.html'
-
-#r = requests.get(link)
+#Save the html file content in to a BeautifulSoup(Third module) object
 soup = BeautifulSoup(html)
 
 #Find the tag <a> in HTML source file
