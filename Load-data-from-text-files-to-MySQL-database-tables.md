@@ -109,7 +109,7 @@ pause
 
 * When you need to minus the time stamp's hours(e.g change UTC time to local time) you can use:
  ```
-select <TableName> (date_timecolumn, INTERVAL 4 HOUR)
+select <TableName> date_sub(date_timecolumn, INTERVAL 4 HOUR)
 ```
 
 * Use python to download all files from a single HTML page
@@ -175,7 +175,7 @@ listing = glob.glob("fileDirectoryPath/*.fileFormat")
 
 * Generating 2016 Fall semester treatment table:
 ```
-select roster.*, assignment_dim.title, date_sub(assignment_dim.due_at, interval 4 hour) due_at, date_sub(submission_dim.submitted_at, interval 4 hour) submitted_at, timestampdiff(hour, submission_dim.submitted_at, assignment_dim.due_at) / 24 submit_time_before_due
+select roster.*, assignment_dim.title, IFNULL(date_sub(assignment_dim.due_at, interval 4 hour), "")  due_at, IFNULL(date_sub(submission_dim.submitted_at, interval 4 hour), "") submitted_at, ifnull(timestampdiff(hour, submission_dim.submitted_at, assignment_dim.due_at) / 24, "") submit_time_before_due
 from roster, assignment_dim, submission_dim 
 where ((roster.Course = '16F-MISY262' and assignment_dim.course_id = 250000001328693)
 or  (roster.Course = '16F-MISY261' and assignment_dim.course_id = 250000001331906 ))
