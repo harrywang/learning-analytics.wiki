@@ -150,8 +150,25 @@ import glob
 listing = glob.glob("fileDirectoryPath/*.fileFormat")
 ```
 * UD actual calendar
+
 2014 Fall Semester: 08/26/2014 - 12/16/2014
+
 2015 Spring Semester: 02/09/2015 - 06/01/2015
+
 2015 Fall Semester: 09/01/2015 - 12/23/2015
+
 2016 Spring Semester: 02/08/2016 - 05/31/2016
+
 2016 Fall Semester: 08/30/2016 - 12/21/2016
+
+* Actual Input Data
+
+2014 Fall Semester: 06/26/2014 - 2/16/2015
+
+2015 Spring Semester: 12/09/2014 - 08/01/2015
+
+2015 Fall Semester: 07/01/2015 - 02/23/2016
+
+2016 Spring Semester: 12/08/2015 - 07/31/2016
+
+2016 Fall Semester: 06/30/2016 - 02/21/2017
