@@ -172,3 +172,12 @@ listing = glob.glob("fileDirectoryPath/*.fileFormat")
 2016 Spring Semester: 12/08/2015 - 07/31/2016
 
 2016 Fall Semester: 06/30/2016 - 02/21/2017
+
+* Generating 2016 Fall semester treatment table:
+```
+select roster.*, assignment_dim.title, date_sub(assignment_dim.due_at, interval 4 hour) due_at, date_sub(submission_dim.submitted_at, interval 4 hour) submitted_at, timestampdiff(hour, submission_dim.submitted_at, assignment_dim.due_at) / 24 submit_time_before_due
+from roster, assignment_dim, submission_dim 
+where ((roster.Course = '16F-MISY262' and assignment_dim.course_id = 250000001328693)
+or  (roster.Course = '16F-MISY261' and assignment_dim.course_id = 250000001331906 ))
+and submission_dim.user_id = roster.id_in_canvas and submission_dim.assignment_id = assignment_dim.id
+```
