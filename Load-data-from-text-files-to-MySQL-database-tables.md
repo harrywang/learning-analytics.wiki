@@ -142,3 +142,10 @@ for i in soup.find_all('b'):
 					if chunk:
 						f.write(chunk)
 ```
+
+* Use Python to get local filename
+  After download the files, if we want to check whether we have downloaded all of them, we can compare filename in web and the filename of files that we have downloaded. To do this, we can get the local filename by:
+```
+import glob
+listing = glob.glob("fileDirectoryPath/*.fileFormat")
+```
