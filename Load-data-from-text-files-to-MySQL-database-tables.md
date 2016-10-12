@@ -136,7 +136,9 @@ for i in soup.find_all('b'):
 			url = j.get('href')
 			filename = 'D:/Data/Requests/'
 			filename += url.split("%22")[1]
+			r = requests.get(url, stream = True)
 			with open(filename, "wb") as f:
-				r = requests.get(url)
-				f.write(r.content)
+				for chunk in r.iter_content(chunk_size = 1024):
+					if chunk:
+						f.write(chunk)
 ```
