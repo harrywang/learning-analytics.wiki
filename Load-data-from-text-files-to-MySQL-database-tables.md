@@ -181,3 +181,11 @@ where ((roster.Course = '16F-MISY262' and assignment_dim.course_id = 25000000132
 or  (roster.Course = '16F-MISY261' and assignment_dim.course_id = 250000001331906 ))
 and submission_dim.user_id = roster.id_in_canvas and submission_dim.assignment_id = assignment_dim.id
 ```
+
+* Draw 2015 Fall & Spring submission table
+```
+select * from assignment_dim, course_term where assignment_dim.course_id = course_term.course_id and (course_term.course_sis_source_id like "15S-%"
+																									  or course_term.course_sis_source_id like "15F-%")
+```
+Total: 17007 rows
+Not null in due_at and unlock_at: 3289 rows
