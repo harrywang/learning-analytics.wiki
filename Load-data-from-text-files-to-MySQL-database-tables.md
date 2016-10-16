@@ -189,3 +189,13 @@ select * from assignment_dim, course_term where assignment_dim.course_id = cours
 ```
 Total: 17007 rows
 Not null in due_at and unlock_at: 3289 rows
+
+```
+select assignment_dim.*, timestampdiff(hour, assignment_dim.unlock_at, assignment_dim.due_at) / 24 duration, submission_dim.submitted_at
+from assignment_dim, course_term, submission_dim where assignment_dim.course_id = course_term.course_id and (course_term.course_sis_source_id like "15S-%"
+																									  or course_term.course_sis_source_id like "15F-%")
+																								and (due_at is not null and unlock_at is not null)
+                                                                                                and (timestampdiff(hour, assignment_dim.unlock_at, assignment_dim.due_at) / 24 <=5)
+                                                                                                and (timestampdiff(hour, assignment_dim.unlock_at, assignment_dim.due_at) / 24 >=3)
+                                                                                                and submission_dim.assignment_id = assignment_dim.id
+```
