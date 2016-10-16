@@ -199,3 +199,6 @@ from assignment_dim, course_term, submission_dim where assignment_dim.course_id 
                                                                                                 and (timestampdiff(hour, assignment_dim.unlock_at, assignment_dim.due_at) / 24 >=3)
                                                                                                 and submission_dim.assignment_id = assignment_dim.id
 ```
+
+Submission of 15 Fall and Spring, not null in unlock_at, due_at: 23208 rows
+Not null in submitted_at, unlock_at, due_at: 12945 rows
