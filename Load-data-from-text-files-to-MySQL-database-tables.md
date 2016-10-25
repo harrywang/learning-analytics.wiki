@@ -202,3 +202,60 @@ from assignment_dim, course_term, submission_dim where assignment_dim.course_id 
 
 Submission of 15 Fall and Spring, not null in unlock_at, due_at: 23208 rows
 Not null in submitted_at, unlock_at, due_at: 12945 rows
+
+About the requests tables importing, since the requests table are not aligned by date and we need to arrange it with semester, so we can use a python program to help us finish it:
+```
+import glob
+from shutil import copyfile
+listing = glob.glob("D:\\Data\\Requests\\*")
+listing_gz = glob.glob("D:\\Data\\Requests\\*.gz")
+Requests_2016_F = list()
+Requests_2015_F = list()
+Requests_2014_F = list()
+Requests_2016_S = list()
+Requests_2015_S = list()
+for item in listing:
+	if item not in listing_gz:
+		with open(item) as f:
+			content = f.readline()
+			date = content.split("\t")[1]
+			year = int(date.split("-")[0])
+			month = int(date.split("-")[1])
+			day = int(date.split("-")[2].split(" ")[0])
+			if year == 2014:
+				if (month == 6 and day >= 26) or (month > 8):
+					Requests_2014_F.append(item)
+					#copyfile(item, "C:\\Users\\alari\\Desktop\\2014F\\" + item.split("\\")[-1])
+				if (month == 12 and day >= 9):
+					Requests_2015_S.append(item)
+					#copyfile(item, "C:\\Users\\alari\\Desktop\\2015S\\" + item.split("\\")[-1])
+			elif year == 2015:
+				if (month == 1 and day >= 1) or (month == 2 and day <= 16):
+					Requests_2014_F.append(item)
+					#copyfile(item, "C:\\Users\\alari\\Desktop\\2014F\\" + item.split("\\")[-1])
+				if (month < 8) or (month == 8 and day == 1):
+					Requests_2015_S.append(item)
+					#copyfile(item, "C:\\Users\\alari\\Desktop\\2015S\\" + item.split("\\")[-1])
+				if (month > 6):
+					Requests_2015_F.append(item)
+					#copyfile(item, "C:\\Users\\alari\\Desktop\\2015F\\" + item.split("\\")[-1])
+				if (month == 12 and day >= 8):
+					Requests_2016_S.append(item)
+					#copyfile(item, "C:\\Users\\alari\\Desktop\\2016S\\" + item.split("\\")[-1])
+			elif year == 2016:
+				if (month < 2) or (month == 2 and day <= 23):
+					Requests_2015_F.append(item)
+					#copyfile(item, "C:\\Users\\alari\\Desktop\\2015F\\" + item.split("\\")[-1])
+				if (month < 8):
+					Requests_2016_S.append(item)
+					#copyfile(item, "C:\\Users\\alari\\Desktop\\2016S\\" + item.split("\\")[-1])
+				if (month > 6):
+					Requests_2016_F.append(item)
+					#copyfile(item, "C:\\Users\\alari\\Desktop\\2016F\\" + item.split("\\")[-1])
+			elif year == 2017:
+				Requests_2016_F.append(item)
+				#copyfile(item, "C:\\Users\\alari\\Desktop\\2016F\\" + item.split("\\")[-1])
+for item in Requests_2015_F:
+	s = "load data local infile 'D:\\\\Data\\\\Requests\\\\" + item.split("\\")[-1] + "' into table 2015_Fall_requests fields terminated by '\\t' enclosed by '\"' lines terminated by '\\n';"
+	print(s)
+``` 
