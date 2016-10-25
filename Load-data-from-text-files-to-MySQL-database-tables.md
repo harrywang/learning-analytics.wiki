@@ -259,3 +259,5 @@ for item in Requests_2015_F:
 	s = "load data local infile 'D:\\\\Data\\\\Requests\\\\" + item.split("\\")[-1] + "' into table 2015_Fall_requests fields terminated by '\\t' enclosed by '\"' lines terminated by '\\n';"
 	print(s)
 ``` 
+
+Then we can copy the result to MySQL workbench.
