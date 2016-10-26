@@ -261,3 +261,21 @@ for item in Requests_2015_F:
 ``` 
 
 Then we can copy the result to MySQL workbench.
+
+* Get assignments' information whose duration between unlocked date and due date is less than three or more than fourteen.
+```
+select assignment_dim.*, timestampdiff(hour, assignment_dim.unlock_at, assignment_dim.due_at) / 24 duration
+from assignment_dim, course_term where assignment_dim.course_id = course_term.course_id and (course_term.course_sis_source_id like "15S-%"
+																									  or course_term.course_sis_source_id like "15F-%")
+																								and (due_at is not null and unlock_at is not null)
+                                                                                                and (timestampdiff(hour, assignment_dim.unlock_at, assignment_dim.due_at) / 24 < 3)
+
+```
+```
+select assignment_dim.*, timestampdiff(hour, assignment_dim.unlock_at, assignment_dim.due_at) / 24 duration
+from assignment_dim, course_term where assignment_dim.course_id = course_term.course_id and (course_term.course_sis_source_id like "15S-%"
+																									  or course_term.course_sis_source_id like "15F-%")
+																								and (due_at is not null and unlock_at is not null)
+                                                                                                and (timestampdiff(hour, assignment_dim.unlock_at, assignment_dim.due_at) / 24 > 14)
+
+```
