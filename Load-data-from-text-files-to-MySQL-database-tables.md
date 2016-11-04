@@ -279,3 +279,66 @@ from assignment_dim, course_term where assignment_dim.course_id = course_term.co
                                                                                                 and (timestampdiff(hour, assignment_dim.unlock_at, assignment_dim.due_at) / 24 > 14)
 
 ```
+
+* Change the MISY262_11022016_long to MISY262_11022016_wide
+
+```
+TITLE =  '"",canvas_id, SIS_User_ID, Course, Section,'\
+         ' Treatment, id_in_canvas, title, due_at, submitted_at, '\
+         'submit_time_before_due, submit_time, affected, '\
+         'canvas_id, Course, Section,'\
+         'Treatment, title, due_at, submitted_at, '\
+         'submit_time_before_due, submit_time, affected, '\
+         'canvas_id, Course, Section,'\
+         'Treatment, title, due_at, submitted_at, '\
+         'submit_time_before_due, submit_time, affected, '\
+         'canvas_id, Course, Section,'\
+         'Treatment, title, due_at, submitted_at, '\
+         'submit_time_before_due, submit_time, affected, '\
+         'canvas_id, Course, Section,'\
+         'Treatment, title, due_at, submitted_at, '\
+         'submit_time_before_due, submit_time, affected\n'
+
+PATH = 'C:/Users/alari/Desktop/'
+
+#Read file and store the data into a list
+with open(PATH + 'MISY262_11022016 long.csv', 'rt') as f:
+	lineData = f.readlines()
+	
+FinalData = list() #The list store the final result
+for i in range(1, len(lineData)):
+	ExistRecord = False
+
+	#The algorithm is from begin to end, so if there is a data whose SIS_User_ID
+	#is same as the previous record, then it must had been handled before, so we
+	#just igonre them
+	for j in range(i):
+		if lineData[i].split(',')[2] == lineData[j].split(',')[2]:
+			ExistRecord = True
+			break
+	#If this SIS_User_ID hasn't appear before, then it is a new record, we should
+	#add it to the FinalData
+	if ExistRecord == False:
+		for j in range(i, len(lineData)):
+			if j == i:
+				FinalData.append(lineData[i])
+				FinalData[len(FinalData) - 1] = FinalData[len(FinalData) - 1][0:-1]
+			#Search the after data to see if there is any record possesses the same 
+			#SIS_USER_ID, if there is add them to the same line
+			elif lineData[j].split(',')[2] == lineData[i].split(',')[2]:
+				if i == 2:
+					print(FinalData)
+				for k in range(1, len(lineData[j].split(',')) - 1):
+					if k != 2 and k != 6:
+						FinalData[len(FinalData) - 1] = FinalData[len(FinalData) - 1] + "," + lineData[j].split(',')[k]
+				#Need to get rid of '/n'
+				FinalData[len(FinalData) - 1] = FinalData[len(FinalData) - 1] + "," + lineData[j].split(',')[len(lineData[j].split(',')) - 1][0:-1]
+
+
+with open(PATH + 'MISY262_11022016 wide.csv', 'w') as f:
+	f.write(TITLE)
+	for item in FinalData:
+		if item.strip() != '':
+			f.write("%s\n" % item)
+
+```
