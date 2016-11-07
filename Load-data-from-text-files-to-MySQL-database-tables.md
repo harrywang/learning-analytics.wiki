@@ -284,20 +284,16 @@ from assignment_dim, course_term where assignment_dim.course_id = course_term.co
 
 ```
 TITLE =  '"",canvas_id, SIS_User_ID, Course, Section,'\
-         ' Treatment, id_in_canvas, title, due_at, submitted_at, '\
-         'submit_time_before_due, submit_time, affected, '\
-         'canvas_id, Course, Section,'\
-         'Treatment, title, due_at, submitted_at, '\
-         'submit_time_before_due, submit_time, affected, '\
-         'canvas_id, Course, Section,'\
-         'Treatment, title, due_at, submitted_at, '\
-         'submit_time_before_due, submit_time, affected, '\
-         'canvas_id, Course, Section,'\
-         'Treatment, title, due_at, submitted_at, '\
-         'submit_time_before_due, submit_time, affected, '\
-         'canvas_id, Course, Section,'\
-         'Treatment, title, due_at, submitted_at, '\
-         'submit_time_before_due, submit_time, affected\n'
+         ' Treatment, id_in_canvas, hw1_title, hw1_due_at, hw1_submitted_at, '\
+         'hw1_submit_time_before_due, hw1_affected, '\
+         'hw2_title, hw2_due_at, hw2_submitted_at, '\
+         'hw2_submit_time_before_due, hw2_affected, '\
+         'hw3_title, hw3_due_at, hw3_submitted_at, '\
+         'hw3_submit_time_before_due, hw3_affected, '\
+         'hw4_title, hw4_due_at, hw4_submitted_at, '\
+         'hw4_submit_time_before_due, hw4_affected, '\
+         'hw5_title, hw5_due_at, hw5_submitted_at, '\
+         'hw5_submit_time_before_due, hw5_affected\n'
 
 PATH = 'C:/Users/alari/Desktop/'
 
@@ -321,15 +317,21 @@ for i in range(1, len(lineData)):
 	if ExistRecord == False:
 		for j in range(i, len(lineData)):
 			if j == i:
-				FinalData.append(lineData[i])
+				tempList = ''
+				for k in range(len(lineData[i].split(',')) - 1):
+					if k != 11:
+						tempList += lineData[i].split(',')[k]
+						tempList += ','
+				tempList += lineData[i].split(',')[len(lineData[i].split(','))- 1]
+				FinalData.append(tempList)
 				FinalData[len(FinalData) - 1] = FinalData[len(FinalData) - 1][0:-1]
 			#Search the after data to see if there is any record possesses the same 
 			#SIS_USER_ID, if there is add them to the same line
 			elif lineData[j].split(',')[2] == lineData[i].split(',')[2]:
 				if i == 2:
 					print(FinalData)
-				for k in range(1, len(lineData[j].split(',')) - 1):
-					if k != 2 and k != 6:
+				for k in range(7, len(lineData[j].split(',')) - 1):
+					if k != 11:
 						FinalData[len(FinalData) - 1] = FinalData[len(FinalData) - 1] + "," + lineData[j].split(',')[k]
 				#Need to get rid of '/n'
 				FinalData[len(FinalData) - 1] = FinalData[len(FinalData) - 1] + "," + lineData[j].split(',')[len(lineData[j].split(',')) - 1][0:-1]
