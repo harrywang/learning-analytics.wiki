@@ -351,17 +351,6 @@ with open(PATH + 'MISY262_11022016 wide.csv', 'w') as f:
 import statistics
 
 HOMEWORKS = 5
-# TITLE =  '"",canvas_id, SIS_User_ID, Course, Section,'\
-#          ' Treatment, id_in_canvas, hw1_title, hw1_due_at, hw1_submitted_at, '\
-#          'hw1_submit_time_before_due, hw1_affected, '\
-#          'hw2_title, hw2_due_at, hw2_submitted_at, '\
-#          'hw2_submit_time_before_due, hw2_affected, '\
-#          'hw3_title, hw3_due_at, hw3_submitted_at, '\
-#          'hw3_submit_time_before_due, hw3_affected, '\
-#          'hw4_title, hw4_due_at, hw4_submitted_at, '\
-#          'hw4_submit_time_before_due, hw4_affected, '\
-#          'hw5_title, hw5_due_at, hw5_submitted_at, '\
-#          'hw5_submit_time_before_due, hw5_affected\n'
 TITLE = 'Assignments, Days of intervention prior to the deadline,'\
         '"", N, Min, Mean, Max, Std. Dev\n'
 
@@ -406,14 +395,6 @@ for i in range(1, len(lineData)):
 
 minValue = 0.0
 maxValue = 0.0
-# for i in range(len(FinalData)):
-# 	Submitted_Before_Due = round(float(FinalData[i].split(',')[10]), 2)
-# 	if Submitted_Before_Due < minValue:
-# 		minValue = Submitted_Before_Due
-# 	elif Submitted_Before_Due > maxValue:
-# 		maxValue = Submitted_Before_Due
-# print(minValue)
-# print(maxValue)
 Submitted_Before_Due_HW_Treatment = [[] for i in range(HOMEWORKS)]
 Submitted_Before_Due_HW_Control = [[] for i in range(HOMEWORKS)]
 for i in range(len(FinalData)):
@@ -471,23 +452,5 @@ with open(PATH + 'Assignment Submission Summary.csv', 'w') as f:
 			item = '1&2' + ',' + InterventionDays + ',' + 'Control,' + str(Num) + ',' +\
 			       str(minValue) + ',' + str(meanValue) + ',' + str(maxValue) + ',' + str(StdevValue)
 			f.write("%s\n" % item)
-	# for item in FinalData:
-	# 	if item.strip() != '':
-	# 		f.write("%s\n" % item)
-
-# print("************Treatment************")
-# print("Min : ", minValue)
-# print("Max : ", maxValue)
-# print("Mean : ", meanValue)
-# print("Std. Dev : ", StdevValue)
-# maxValue = max(Submitted_Before_Due_HW_Control[1])
-# minValue = min(Submitted_Before_Due_HW_Control[1])
-# meanValue = round(statistics.mean(Submitted_Before_Due_HW_Control[1]), 2)
-# StdevValue = round(statistics.stdev(Submitted_Before_Due_HW_Control[1]), 2)
-# print("************Control************")
-# print("Min : ", minValue)
-# print("Max : ", maxValue)
-# print("Mean : ", meanValue)
-# print("Std. Dev : ", StdevValue)
 
 ```
