@@ -454,3 +454,81 @@ with open(PATH + 'Assignment Submission Summary.csv', 'w') as f:
 			f.write("%s\n" % item)
 
 ```
+
+* Student's first click time according to the requests table:
+
+```
+import csv
+
+with open('C:/Users/alari/Desktop/2016_Fall_requestMISY262.csv', 'rt') as f:
+	reader = csv.reader(f, delimiter = ',', skipinitialspace=True)
+	lineData = list()
+	cols = next(reader)
+
+	for line in reader:
+		lineData.append(line)
+
+newData = list()
+
+#*******************First Click Info*******************
+for i in range(len(lineData)):
+	if lineData[i][13].split('/')[-1][0:4] == "take":
+		Addnew = True;
+		for j in range(len(newData)):
+			if newData[j][0] == lineData[i][5]:
+				if newData[j][1] == lineData[i][9]:
+					if newData[j][2] > lineData[i][1]:
+						newData[j][2] = lineData[i][1]
+					Addnew = False
+
+		if Addnew == True:
+			newData.append([lineData[i][5], lineData[i][9], lineData[i][1]])
+
+with open('C:/Users/alari/Desktop/2016_Fall_requestMISY262_firstCheckTime.csv', 'w') as f:
+	f.write("user_id, quiz_id, timestamp\n")
+	for i in range(len(newData)):
+ 		f.write("%s," % newData[i][0])
+ 		f.write("%s," % newData[i][1])
+ 		f.write("%s\n" % newData[i][2])
+```
+
+* Does the student check the email to login to canvas:
+
+```
+import csv
+
+with open('C:/Users/alari/Desktop/2016_Fall_requestMISY262.csv', 'rt') as f:
+	reader = csv.reader(f, delimiter = ',', skipinitialspace=True)
+	lineData = list()
+	cols = next(reader)
+
+	for line in reader:
+		lineData.append(line)
+
+newData = list()
+#*********************Conversation Info*******************
+for i in range(len(lineData)):
+	#if lineData[i][9] == "250000001810740":
+		if (len(lineData[i][13].split('&')) > 1 and lineData[i][13].split('&')[1] == "conversation") or\
+			(len(lineData[i][13].split('?')) > 1 and lineData[i][13].split('?')[1] == "conversation"):
+			Addnew = True
+			for j in range(len(newData)):
+				if newData[j][0] == lineData[i][5]:
+					newData[j][1] = "Yes"
+					Addnew = False
+			if Addnew == True:
+				newData.append([lineData[i][5], "Yes"])
+		else:
+			Addnew = True
+			for j in range(len(newData)):
+				if newData[j][0] == lineData[i][5]:
+					Addnew = False
+			if Addnew == True:
+				newData.append([lineData[i][5], "No"])
+
+with open('C:/Users/alari/Desktop/2016_Fall_requestMISY262_ClickOrNot.csv', 'w') as f:
+	f.write("user_id, clickLinkOrNot\n")
+	for i in range(len(newData)):
+ 		f.write("%s," % newData[i][0])
+ 		f.write("%s\n" % newData[i][1])
+```
