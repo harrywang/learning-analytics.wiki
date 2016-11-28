@@ -532,3 +532,21 @@ with open('C:/Users/alari/Desktop/2016_Fall_requestMISY262_ClickOrNot.csv', 'w')
  		f.write("%s," % newData[i][0])
  		f.write("%s\n" % newData[i][1])
 ```
+
+* Change UTC time Local Time
+We can use the command:
+
+```
+CONVERT_TZ (dt, from_tz,to_tz)
+```
+
+However, in Windows, there is no default installed time table, so we should download one from web
+URL: http://dev.mysql.com/downloads/timezones.html
+
+Then, we can load it into mysql
+
+```
+D:\XAMPP1\mysql\bin> mysql -u root mysql < file_name
+```
+
+Then we can use the CONVERT_TZ function
