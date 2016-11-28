@@ -175,7 +175,7 @@ listing = glob.glob("fileDirectoryPath/*.fileFormat")
 
 * Generating 2016 Fall semester treatment table:
 ```
-select roster.*, assignment_dim.title, IFNULL(date_sub(assignment_dim.due_at, interval 4 hour), "")  due_at, IFNULL(date_sub(submission_dim.submitted_at, interval 4 hour), "") submitted_at, ifnull(timestampdiff(hour, submission_dim.submitted_at, assignment_dim.due_at) / 24, "") submit_time_before_due
+select roster.*, assignment_dim.title, IFNULL(convert_tz (assignment_dim.due_at, 'UTC','US/Eastern') , "") due_at, IFNULL(convert_tz (submission_dim.submitted_at, 'UTC','US/Eastern'), "") submitted_at, ifnull(timestampdiff(hour, submission_dim.submitted_at, assignment_dim.due_at) / 24, "") submit_time_before_due
 from roster, assignment_dim, submission_dim 
 where ((roster.Course = '16F-MISY262' and assignment_dim.course_id = 250000001328693)
 or  (roster.Course = '16F-MISY261' and assignment_dim.course_id = 250000001331906 ))
