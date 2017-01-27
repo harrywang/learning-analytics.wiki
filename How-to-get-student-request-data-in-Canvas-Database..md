@@ -35,7 +35,7 @@ Then, we’ll find the students' request in these two courses. Run the following
     SELECT * FROM canvasData.requests_16FMISY261
     where user_id not in (-276220973051192422, 
     -352166822008946758);
-    
+
     SELECT * FROM canvasData.requests_16FMISY262 
     where user_id not in (-276220973051192422, 
     471132417000353083, -352166822008946758);
