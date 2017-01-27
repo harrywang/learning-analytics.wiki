@@ -54,7 +54,7 @@ Then, we can check whether there are other testing accounts by counting the reco
     SELECT user_id, count(*) FROM 16fmisy262
     group by user_id order by count(*) asc;
 
-The result is shown below:
+Part of the result is shown below:
 
 ![Table_4](http://fmn.rrimg.com/fmn073/20170127/2320/original_EYpE_bd3100004ded1e7f.jpg)
 
