@@ -14,7 +14,7 @@ The result is shown in the following table:
 
 ![Table1](http://fmn.rrfmn.com/fmn078/20170127/2255/original_SQr0_9199000be1721e83.jpg)
 
-We can see that, for course MISY261 (course_id: 250000001331906), there was two distinct teacher enrolled, and for course MISY262 (course_id: 250000001328693), there was 3 distinct teacher enrolled.
+We can see that, for course MISY261 (course_id: 250000001331906), there were two distinct teachers enrolled, and for course MISY262 (course_id: 250000001328693), there were 3 distinct teachers enrolled.
 
 ### 2.Check the information of the teachers.
 
@@ -30,7 +30,7 @@ The result is shown in the following table:
 
 ### 3.Get students' request records
 
-Then, we’ll find the students' request in these two courses. Run the following command in the two table:
+Then, we’ll find the students' request in these two courses. Run the following commands:
 
     SELECT * FROM canvasData.requests_16FMISY261
     where user_id not in (-276220973051192422, 
@@ -46,7 +46,7 @@ We can have the two tables given in Excel. Following is a briefly description of
 
 ### 4.More inspection about the students' request data
 
-Then, we can check whether there are other testing accounts by counting the records number for each user_id to exclude the useless records. Run the command:
+Then, we can check whether there are other testing accounts by counting the records' number for each user_id to exclude the useless records. Run the command:
 
     SELECT user_id, count(*) FROM 16fmisy261
     group by user_id order by count(*) asc;
