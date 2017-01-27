@@ -57,3 +57,5 @@ Then, we can check whether there are other testing accounts by counting the reco
 The result is shown below:
 
 ![Table_4](http://fmn.rrimg.com/fmn073/20170127/2320/original_EYpE_bd3100004ded1e7f.jpg)
+
+For the users who have only few records, we can find other information to check what is the roles (teachers, students or other) of them.
