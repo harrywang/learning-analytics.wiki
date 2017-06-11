@@ -1,4 +1,36 @@
 ##Meeting Minutes
+Date: 06/09/2017  
+Written by: Kexin Yin  
+Members: Harry, Kexin, Disen, Minghui
+
+###Things we did in the meeting
+
+1. Kexin presented the paper Workflow Mining: Discovering Process Models from Event Logs and its programming idea in python.
+2. Harry gave instructions about how to make a good presentation.
+
+###Things we agreed to do
+
+1. Kexin will work on the python program about alpha algorithm.
+2. Kexin, Disen, Minghui will learn Github with Leon on Monday morning.
+
+
+##Meeting Minutes
+Date: 06/07/2017  
+Written by: Kexin Yin  
+Members: Harry, Kexin
+
+###Things we did in the meeting
+
+1. Discussed what is the procedure of alpha algorithm based on the example in paper Workflow Mining: Discovering Process Models from Event Logs and its programming idea in python.
+2. Discussed how to run alpha algorithm in python.
+
+###Things we agreed to do
+
+1. Kexin will analyse the data in canvas.
+2. Harry will work on the python program about alpha algorithm.
+
+
+##Meeting Minutes
 Date: 10/7/2016  
 Written by: Kexin Yin  
 Members: Harry, Gang, Disen, Minmin, Yujun, Kexin
